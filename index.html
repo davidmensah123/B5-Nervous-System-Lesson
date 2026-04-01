@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Nervous System: Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .interactive-element:hover {
+            transform: scale(1.02);
+        }
+
+        .drop-zone {
+            min-height: 50px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .draggable {
+            cursor: grab;
+            padding: 8px 16px;
+            background: #3b82f6;
+            color: white;
+            border-radius: 0.375rem;
+            user-select: none;
+        }
+
+        .correct { background-color: #22c55e !important; }
+        .incorrect { background-color: #ef4444 !important; }
+
+        .synapse-gap {
+            width: 40px;
+            height: 100px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 2px dashed #3b82f6;
+            margin: 0 10px;
+            position: relative;
+        }
+
+        .chemical-particle {
+            width: 8px;
+            height: 8px;
+            background: #f59e0b;
+            border-radius: 50%;
+            position: absolute;
+            animation: moveAcross 2s infinite linear;
+        }
+
+        @keyframes moveAcross {
+            0% { left: 0%; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { left: 100%; opacity: 0; }
+        }
+
+        .check-input {
+            border: 2px solid #e2e8f0;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            outline: none;
+            transition: all 0.2s;
+        }
+        .check-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .feedback-msg {
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Ruler Drop Specific Styles */
+        #ruler-container {
+            height: 400px;
+            width: 100px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #cbd5e1;
+        }
+        #ruler {
+            width: 40px;
+            height: 800px;
+            background: #fbbf24;
+            position: absolute;
+            top: -750px;
+            left: 30px;
+            border: 1px solid #d97706;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+        .ruler-mark {
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: rgba(0,0,0,0.3);
+        }
+        .ruler-label {
+            position: absolute;
+            font-size: 8px;
+            left: 2px;
+            color: #92400e;
+        }
+    </style>
+</head>
+<body class="gradient-bg text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-blue-600 text-white py-12 px-4 shadow-lg text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">The Nervous System</h1>
+        <p class="text-xl opacity-90 max-w-2xl mx-auto">Detecting surroundings, responding to stimuli, and coordinating behavior.</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-2">
+            <span class="bg-blue-500 px-3 py-1 rounded-full text-sm">CNS</span>
+            <span class="bg-blue-500 px-3 py-1 rounded-full text-sm">Neurones</span>
+            <span class="bg-blue-500 px-3 py-1 rounded-full text-sm">Synapse</span>
+            <span class="bg-blue-500 px-3 py-1 rounded-full text-sm">Reflex Arc</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-12 space-y-16">
+        
+        <!-- Learning Objectives -->
+        <section class="card p-8 border-l-8 border-blue-500">
+            <h2 class="text-2xl font-bold mb-4 flex items-center">
+                <svg class="w-6 h-6 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                Learning Objectives
+            </h2>
+            <ul class="grid md:grid-cols-2 gap-4">
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">●</span> Describe the structure of the nervous system.
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">●</span> Describe the path of a voluntary action.
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">●</span> Describe the path of reflex action.
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">●</span> Investigate reaction time.
+                </li>
+            </ul>
+        </section>
+
+        <!-- The Structure -->
+        <section id="structure" class="space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold">1. Structure of the Nervous System</h2>
+                <p class="text-slate-600">The human nervous system is split into two main parts.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 text-center">
+                    <!-- Simple SVG Human Nervous System Diagram -->
+                    <svg viewBox="0 0 200 300" class="w-full max-w-[250px] mx-auto h-auto">
+                        <!-- Head -->
+                        <circle cx="100" cy="40" r="25" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+                        <circle cx="100" cy="40" r="15" fill="#f87171" class="animate-pulse" /> <!-- Brain -->
+                        <!-- Spinal Cord -->
+                        <rect x="96" y="65" width="8" height="150" fill="#f87171" />
+                        <!-- Body -->
+                        <path d="M100 65 L60 120 M100 65 L140 120 M100 130 L50 200 M100 130 L150 200" stroke="#94a3b8" stroke-width="3" fill="none" />
+                        <!-- Nerves -->
+                        <path d="M100 80 L160 100 M100 100 L165 130 M100 120 L160 160 M100 140 L150 200" stroke="#fbbf24" stroke-width="1.5" />
+                        <path d="M100 80 L40 100 M100 100 L35 130 M100 120 L40 160 M100 140 L50 200" stroke="#fbbf24" stroke-width="1.5" />
+                        
+                        <text x="130" y="35" font-size="10" font-weight="bold">Brain</text>
+                        <text x="130" y="80" font-size="10" font-weight="bold">Spinal Cord</text>
+                        <text x="20" y="150" font-size="10" font-weight="bold" fill="#b45309">Peripheral Nerves</text>
+                    </svg>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 bg-red-50 border-l-4 border-red-400">
+                        <h3 class="font-bold text-red-800">Central Nervous System (CNS)</h3>
+                        <p class="text-sm text-red-700">Consists of the <strong>Brain</strong> and <strong>Spinal Cord</strong>. It coordinates responses.</p>
+                    </div>
+                    <div class="p-4 bg-yellow-50 border-l-4 border-yellow-400">
+                        <h3 class="font-bold text-yellow-800">Peripheral Nervous System (PNS)</h3>
+                        <p class="text-sm text-yellow-700">Consists of all the <strong>Nerves</strong> that branch out from the CNS to the rest of the body.</p>
+                    </div>
+                    <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+                        <p class="italic text-blue-800">"The nervous system enables us to detect our surroundings and respond to stimuli using <strong>electrical impulses</strong>."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Neurone Structure -->
+        <section class="space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold">Structure of a Neurone</h2>
+                <p class="text-slate-600">Neurones are specialized cells designed to carry electrical impulses quickly through the body.</p>
+            </div>
+            <div class="card p-8 bg-white">
+                <svg viewBox="0 0 800 300" class="w-full h-auto">
+                    <!-- Dendrites -->
+                    <path d="M100 150 L50 100 M100 150 L50 200 M100 150 L30 150 M70 120 L40 80 M70 180 L40 220" stroke="#3b82f6" stroke-width="2" fill="none" />
+                    
+                    <!-- Cell Body -->
+                    <circle cx="150" cy="150" r="40" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" />
+                    <circle cx="150" cy="150" r="10" fill="#3b82f6" /> <!-- Nucleus -->
+                    
+                    <!-- Axon (The central fiber) -->
+                    <line x1="190" y1="150" x2="600" y2="150" stroke="#3b82f6" stroke-width="4" />
+                    
+                    <!-- Myelin Sheath / Schwann Cells -->
+                    <rect x="220" y="130" width="50" height="40" rx="10" fill="#fde047" stroke="#eab308" />
+                    <rect x="280" y="130" width="50" height="40" rx="10" fill="#fde047" stroke="#eab308" />
+                    <rect x="340" y="130" width="50" height="40" rx="10" fill="#fde047" stroke="#eab308" />
+                    <rect x="400" y="130" width="50" height="40" rx="10" fill="#fde047" stroke="#eab308" />
+                    <rect x="460" y="130" width="50" height="40" rx="10" fill="#fde047" stroke="#eab308" />
+                    <rect x="520" y="130" width="50" height="40" rx="10" fill="#fde047" stroke="#eab308" />
+                    
+                    <!-- Axon Terminals -->
+                    <path d="M600 150 L650 100 M600 150 L650 200 M650 100 L680 80 M650 100 L680 120 M650 200 L680 180 M650 200 L680 220" stroke="#3b82f6" stroke-width="2" fill="none" />
+                    
+                    <!-- Direction Arrow -->
+                    <path d="M250 80 L550 80" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowhead)" />
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8" />
+                        </marker>
+                    </defs>
+                    <text x="320" y="70" font-size="14" font-weight="bold" fill="#64748b">Direction of Impulse</text>
+
+                    <!-- Labels -->
+                    <g font-size="12" font-weight="bold" fill="#1e293b">
+                        <text x="20" y="90">Dendrites</text>
+                        <text x="125" y="100">Cell Body</text>
+                        <text x="165" y="155">Nucleus</text>
+                        <text x="310" y="240">Axon (Nerve Fiber)</text>
+                        <text x="450" y="200">Myelin Sheath</text>
+                        <text x="230" y="185">Schwann Cell</text>
+                        <text x="650" y="240">Axon Terminals</text>
+                    </g>
+                    
+                    <!-- Label Lines -->
+                    <g stroke="#64748b" stroke-width="1">
+                        <line x1="50" y1="100" x2="50" y2="95" /> <!-- Dendrites -->
+                        <line x1="150" y1="110" x2="150" y2="105" /> <!-- Cell Body -->
+                        <line x1="155" y1="150" x2="162" y2="150" /> <!-- Nucleus -->
+                        <!-- Axon Label Line -->
+                        <line x1="395" y1="150" x2="395" y2="225" /> 
+                        <line x1="465" y1="170" x2="465" y2="185" /> <!-- Myelin -->
+                        <line x1="245" y1="150" x2="245" y2="175" /> <!-- Schwann -->
+                        <line x1="665" y1="205" x2="665" y2="225" /> <!-- Terminals -->
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Progress Check 1: Basics -->
+        <section class="card p-8 bg-blue-50">
+            <h3 class="text-2xl font-bold mb-6">Progress Check: Nervous System Basics</h3>
+            <div class="space-y-6">
+                <div class="question-block">
+                    <label class="block font-semibold mb-2">1. What are the two main parts the nervous system is made up of?</label>
+                    <input type="text" class="check-input" data-answer="cns pns|central peripheral|central nervous system peripheral nervous system" placeholder="Your answer...">
+                    <button onclick="checkText(this)" class="mt-2 bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 text-sm">Check</button>
+                    <p class="feedback-msg"></p>
+                </div>
+
+                <div class="question-block">
+                    <label class="block font-semibold mb-2">2. What is the function of receptors?</label>
+                    <input type="text" class="check-input" data-answer="detect changes|detect stimuli|detect stimulus|sense surroundings" placeholder="Your answer...">
+                    <button onclick="checkText(this)" class="mt-2 bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 text-sm">Check</button>
+                    <p class="feedback-msg"></p>
+                </div>
+
+                <div class="question-block">
+                    <label class="block font-semibold mb-2">3. How are neurones adapted to transfer electrical messages quickly?</label>
+                    <input type="text" class="check-input" data-answer="extended shape|long axon|myelin sheath|branches|dendrites" placeholder="Your answer...">
+                    <button onclick="checkText(this)" class="mt-2 bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 text-sm">Check</button>
+                    <p class="feedback-msg"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Control System Order -->
+        <section class="card p-8 bg-slate-50">
+            <h3 class="text-xl font-bold mb-6 text-center">Task: Arrange the Control System Path</h3>
+            <p class="text-sm text-center text-slate-500 mb-4">Drag the steps into the correct sequence from left to right.</p>
+            
+            <div id="drag-container" class="flex flex-wrap justify-center gap-4 mb-8">
+                <div class="draggable" draggable="true" id="step-5">RESPONSE</div>
+                <div class="draggable" draggable="true" id="step-1">STIMULUS</div>
+                <div class="draggable" draggable="true" id="step-3">COORDINATION CENTRE</div>
+                <div class="draggable" draggable="true" id="step-4">EFFECTOR</div>
+                <div class="draggable" draggable="true" id="step-2">RECEPTOR</div>
+            </div>
+
+            <div id="drop-zones" class="flex flex-col md:flex-row justify-center gap-4">
+                <div class="drop-zone flex-1 bg-white" data-order="1">1</div>
+                <div class="drop-zone flex-1 bg-white" data-order="2">2</div>
+                <div class="drop-zone flex-1 bg-white" data-order="3">3</div>
+                <div class="drop-zone flex-1 bg-white" data-order="4">4</div>
+                <div class="drop-zone flex-1 bg-white" data-order="5">5</div>
+            </div>
+            
+            <div class="text-center mt-6">
+                <button onclick="checkOrder()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">Check Answer</button>
+                <p id="order-feedback" class="mt-2 font-medium"></p>
+            </div>
+        </section>
+
+        <!-- Sense Organs -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold text-center">Receptors and Sense Organs</h2>
+            <p class="text-center max-w-2xl mx-auto">Receptors are groups of tissues that detect changes (stimuli). Most are found in the head.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="card p-4 text-center space-y-2">
+                    <span class="text-3xl">👃</span>
+                    <h4 class="font-bold">Nose</h4>
+                    <p class="text-xs text-slate-500">Detects Smell</p>
+                </div>
+                <div class="card p-4 text-center space-y-2">
+                    <span class="text-3xl">👂</span>
+                    <h4 class="font-bold">Ear</h4>
+                    <p class="text-xs text-slate-500">Detects Sound</p>
+                </div>
+                <div class="card p-4 text-center space-y-2">
+                    <span class="text-3xl">👁️</span>
+                    <h4 class="font-bold">Eye</h4>
+                    <p class="text-xs text-slate-500">Detects Light</p>
+                </div>
+                <div class="card p-4 text-center space-y-2">
+                    <span class="text-3xl">👅</span>
+                    <h4 class="font-bold">Tongue</h4>
+                    <p class="text-xs text-slate-500">Detects Taste</p>
+                </div>
+                <div class="card p-4 text-center space-y-2">
+                    <span class="text-3xl">🤚</span>
+                    <h4 class="font-bold">Skin</h4>
+                    <p class="text-xs text-slate-500">Detects Touch & Temp</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Types of Neurones -->
+        <section class="space-y-8">
+            <h2 class="text-2xl font-bold text-center">2. Types of Neurones</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Sensory Neuron Card -->
+                <div class="card p-6 border-t-4 border-blue-400">
+                    <h3 class="text-xl font-bold text-blue-600 mb-2">Sensory Neurone</h3>
+                    <p class="text-sm mb-4">Carries signals from <strong>receptors</strong> to the <strong>CNS</strong>.</p>
+                    <svg viewBox="0 0 300 100" class="w-full h-auto">
+                        <circle cx="150" cy="20" r="15" fill="#f8fafc" stroke="#3b82f6" /> <!-- Cell Body -->
+                        <circle cx="150" cy="20" r="5" fill="#3b82f6" /> <!-- Nucleus -->
+                        <path d="M20 50 L150 35 M150 35 L280 50" stroke="#3b82f6" stroke-width="2" fill="none" /> <!-- Axon -->
+                        <path d="M20 50 L10 40 M20 50 L10 60" stroke="#3b82f6" stroke-width="1" />
+                        <path d="M280 50 L290 40 M280 50 L290 60" stroke="#3b82f6" stroke-width="1" />
+                        <text x="10" y="85" font-size="8">From Receptors</text>
+                        <text x="230" y="85" font-size="8">To CNS</text>
+                    </svg>
+                    <p class="text-xs mt-4 text-slate-500">Adapted with long axons to carry impulses long distances.</p>
+                </div>
+
+                <!-- Relay Neuron Card -->
+                <div class="card p-6 border-t-4 border-purple-400">
+                    <h3 class="text-xl font-bold text-purple-600 mb-2">Relay Neurone</h3>
+                    <p class="text-sm mb-4">Carries signals within the <strong>CNS</strong> (from sensory to motor neurones).</p>
+                    <svg viewBox="0 0 300 100" class="w-full h-auto">
+                        <circle cx="150" cy="50" r="22" fill="#faf5ff" stroke="#a855f7" stroke-width="2" />
+                        <circle cx="150" cy="50" r="7" fill="#a855f7" /> <!-- Nucleus -->
+                        <path d="M132 38 L110 20 M168 38 L190 20 M132 62 L110 80 M168 62 L190 80 M128 50 L100 50 M172 50 L200 50 M150 28 L150 8 M150 72 L150 92 M140 40 L125 30 M160 40 L175 30 M140 60 L125 70 M160 60 L175 70" stroke="#a855f7" stroke-width="1.5" fill="none" />
+                        <text x="110" y="98" font-size="8" font-weight="bold">Within CNS / Spinal Cord</text>
+                    </svg>
+                    <p class="text-xs mt-4 text-slate-500">Highly branched to make connections between multiple nerve cells.</p>
+                </div>
+
+                <!-- Motor Neuron Card -->
+                <div class="card p-6 border-t-4 border-green-400">
+                    <h3 class="text-xl font-bold text-green-600 mb-2">Motor Neurone</h3>
+                    <p class="text-sm mb-4">Carries signals from the <strong>CNS</strong> to <strong>effectors</strong> (muscles/glands).</p>
+                    <svg viewBox="0 0 300 100" class="w-full h-auto">
+                        <circle cx="40" cy="50" r="20" fill="#f8fafc" stroke="#22c55e" /> <!-- Cell Body -->
+                        <circle cx="40" cy="50" r="6" fill="#22c55e" /> <!-- Nucleus -->
+                        <path d="M30 35 L15 20 M30 65 L15 80 M50 35 L65 20 M50 65 L65 80" stroke="#22c55e" stroke-width="1" />
+                        <path d="M60 50 L260 50" stroke="#22c55e" stroke-width="3" fill="none" /> <!-- Axon -->
+                        <path d="M260 50 L280 40 M260 50 L280 60" stroke="#22c55e" stroke-width="2" />
+                        <text x="10" y="90" font-size="8">From CNS</text>
+                        <text x="220" y="90" font-size="8">To Muscle/Effector</text>
+                    </svg>
+                    <p class="text-xs mt-4 text-slate-500">Large surface area at dendrites to collect many signals.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Voluntary vs Reflex -->
+        <section class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-4">
+                <h2 class="text-3xl font-bold">Reflex Actions</h2>
+                <p>A reflex is a <strong>rapid, automatic response</strong> to a stimulus to protect the body from harm.</p>
+                <div class="p-4 bg-white rounded-lg shadow-sm">
+                    <h4 class="font-bold text-blue-600 mb-2">Reflex Examples:</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm">
+                        <li>Knee jerk</li>
+                        <li>Removing hand from hot object</li>
+                        <li>Pupils contracting in bright light</li>
+                        <li>Blinking</li>
+                        <li>Sneezing/Coughing</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card p-6 bg-blue-600 text-white">
+                <h3 class="text-xl font-bold mb-4">Key Difference</h3>
+                <div class="space-y-4">
+                    <div class="border-b border-blue-400 pb-2">
+                        <p class="font-bold">Voluntary Action</p>
+                        <p class="text-sm opacity-80">Requires thought. Signal goes to the Brain to be processed.</p>
+                    </div>
+                    <div>
+                        <p class="font-bold">Reflex Action</p>
+                        <p class="text-sm opacity-80">Automatic. Signal bypasses the conscious part of the Brain (often goes through spinal cord).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Check 2: Reflexes & Synapses -->
+        <section class="card p-8 bg-green-50">
+            <h3 class="text-2xl font-bold mb-6">Progress Check: Reflexes & Synapses</h3>
+            <div class="space-y-6">
+                <div class="question-block">
+                    <label class="block font-semibold mb-2">1. What word means a change in the environment?</label>
+                    <div class="flex gap-4">
+                        <button onclick="markOption(this, true)" class="bg-white border p-2 rounded hover:bg-slate-50 text-sm">Stimulus</button>
+                        <button onclick="markOption(this, false)" class="bg-white border p-2 rounded hover:bg-slate-50 text-sm">Reflex</button>
+                        <button onclick="markOption(this, false)" class="bg-white border p-2 rounded hover:bg-slate-50 text-sm">Neurone</button>
+                    </div>
+                    <p class="feedback-msg"></p>
+                </div>
+
+                <div class="question-block">
+                    <label class="block font-semibold mb-2">2. In a reflex arc, where does the impulse go after the sensory neurone?</label>
+                    <input type="text" class="check-input" data-answer="relay neurone|spinal cord|relay" placeholder="Your answer...">
+                    <button onclick="checkText(this)" class="mt-2 bg-green-600 text-white px-4 py-1 rounded hover:bg-green-700 text-sm">Check</button>
+                    <p class="feedback-msg"></p>
+                </div>
+
+                <div class="question-block">
+                    <label class="block font-semibold mb-2">3. How does information pass across a synapse?</label>
+                    <input type="text" class="check-input" data-answer="chemical|neurotransmitter|chemical transmitter" placeholder="Your answer...">
+                    <button onclick="checkText(this)" class="mt-2 bg-green-600 text-white px-4 py-1 rounded hover:bg-green-700 text-sm">Check</button>
+                    <p class="feedback-msg"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Check 3: The Blink Reflex -->
+        <section class="card p-8 bg-purple-50">
+            <h3 class="text-2xl font-bold mb-6 text-purple-800">Progress Check: The Blink Reflex</h3>
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div class="space-y-4">
+                    <p class="text-sm font-medium">Scenario: A bee is flying towards a man's eye. The man blinks before the bee hits.</p>
+                    <div class="bg-white p-4 rounded border border-purple-200">
+                        <svg viewBox="0 0 200 100" class="w-full h-auto">
+                            <path d="M40 50 Q70 20 100 50 Q70 80 40 50" fill="none" stroke="#334155" stroke-width="2"/>
+                            <circle cx="70" cy="50" r="10" fill="#0ea5e9"/>
+                            <g class="animate-bounce" style="transform: translate(140px, 40px)">
+                                <ellipse cx="0" cy="0" rx="8" ry="5" fill="#facc15"/>
+                                <path d="M-5 -3 L-10 -10 M5 -3 L10 -10" stroke="#000" stroke-width="1"/>
+                                <path d="M-8 0 L8 0" stroke="#000" stroke-width="2" stroke-dasharray="2 2"/>
+                            </g>
+                            <path d="M130 50 L110 50" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowhead-red)"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="question-block">
+                    <label class="block font-semibold mb-4">Describe the pathway taken by the nerve impulse in the blink reflex.</label>
+                    <p class="text-xs text-slate-500 mb-2">Include the receptor, CNS, and effector.</p>
+                    <textarea class="check-input h-32" data-keywords="sensory|brain|cns|motor|muscle" placeholder="e.g. Light enters the eye, signal goes from sensory neurone to brain..."></textarea>
+                    <button onclick="checkPathway(this)" class="mt-4 bg-purple-600 text-white px-6 py-2 rounded hover:bg-purple-700 transition">Check Pathway</button>
+                    <p class="feedback-msg"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Reflex Arc Diagram -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold text-center">3. The Reflex Arc</h2>
+            <p class="text-center">The nervous pathway taken during a reflex action.</p>
+            
+            <div class="card p-8 overflow-hidden">
+                <div class="relative flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="text-center p-3 bg-red-100 rounded border border-red-200 w-full md:w-32">
+                        <span class="block text-xs font-bold text-red-600">STIMULUS</span>
+                        <span class="text-sm">Hot Candle</span>
+                    </div>
+                    <div class="hidden md:block">➡️</div>
+                    <div class="text-center p-3 bg-blue-100 rounded border border-blue-200 w-full md:w-32">
+                        <span class="block text-xs font-bold text-blue-600">RECEPTOR</span>
+                        <span class="text-sm">Skin (Hand)</span>
+                    </div>
+                    <div class="hidden md:block">➡️</div>
+                    <div class="text-center p-3 bg-purple-100 rounded border border-purple-200 w-full md:w-32">
+                        <span class="block text-xs font-bold text-purple-600">SENSORY NEURONE</span>
+                    </div>
+                    <div class="hidden md:block">➡️</div>
+                    <div class="text-center p-3 bg-slate-100 rounded border border-slate-200 w-full md:w-32">
+                        <span class="block text-xs font-bold text-slate-600">RELAY NEURONE</span>
+                        <span class="text-xs text-slate-500">(Spinal Cord)</span>
+                    </div>
+                    <div class="hidden md:block">➡️</div>
+                    <div class="text-center p-3 bg-green-100 rounded border border-green-200 w-full md:w-32">
+                        <span class="block text-xs font-bold text-green-600">MOTOR NEURONE</span>
+                    </div>
+                    <div class="hidden md:block">➡️</div>
+                    <div class="text-center p-3 bg-orange-100 rounded border border-orange-200 w-full md:w-32">
+                        <span class="block text-xs font-bold text-orange-600">EFFECTOR</span>
+                        <span class="text-sm">Bicep Muscle</span>
+                    </div>
+                </div>
+                <div class="mt-8 p-4 bg-slate-50 rounded-lg text-center font-bold text-blue-800">
+                    "Muscles contract to move the hand away from danger."
+                </div>
+            </div>
+        </section>
+
+        <!-- The Synapse -->
+        <section class="space-y-8">
+            <h2 class="text-2xl font-bold text-center">4. The Synapse</h2>
+            <p class="text-center max-w-2xl mx-auto">Neurones do not touch. There is a tiny gap between them called a <strong>synapse</strong>.</p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+                <div class="flex items-center">
+                    <div class="w-32 h-16 bg-blue-200 rounded-l-full relative flex items-center justify-end pr-4 border-2 border-blue-400">
+                        <span class="text-xs font-bold">AXON TIP</span>
+                    </div>
+                    <div class="synapse-gap">
+                        <div class="chemical-particle" style="top: 20%; animation-delay: 0s;"></div>
+                        <div class="chemical-particle" style="top: 50%; animation-delay: 0.5s;"></div>
+                        <div class="chemical-particle" style="top: 80%; animation-delay: 1s;"></div>
+                    </div>
+                    <div class="w-32 h-16 bg-green-200 rounded-r-full relative flex items-center justify-start pl-4 border-2 border-green-400">
+                        <span class="text-xs font-bold">DENDRITE</span>
+                    </div>
+                </div>
+
+                <div class="card p-6 md:w-1/3">
+                    <h4 class="font-bold mb-2">How it works:</h4>
+                    <ol class="list-decimal list-inside text-sm space-y-2">
+                        <li>Electrical impulse reaches axon end.</li>
+                        <li><strong>Chemical transmitters</strong> (neurotransmitters) are released.</li>
+                        <li>Chemicals diffuse across the gap.</li>
+                        <li>A new electrical impulse is triggered in the next neurone.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Progress Check Section -->
+        <section class="card p-8 bg-slate-100 border-2 border-slate-300">
+            <h2 class="text-3xl font-bold mb-8 text-center">Progress Check</h2>
+            
+            <div class="space-y-8">
+                <div class="question-block">
+                    <p class="font-bold mb-4">Q1. A person touches a hot object. An impulse travels to the muscle. What does the muscle do to move the hand away?</p>
+                    <div class="flex flex-col gap-2">
+                        <button onclick="markOption(this, true)" class="bg-white border p-3 rounded hover:bg-slate-50 text-left">Contract</button>
+                        <button onclick="markOption(this, false)" class="bg-white border p-3 rounded hover:bg-slate-50 text-left">Relax</button>
+                        <button onclick="markOption(this, false)" class="bg-white border p-3 rounded hover:bg-slate-50 text-left">Stretch</button>
+                    </div>
+                    <p class="feedback-msg"></p>
+                </div>
+
+                <div class="question-block">
+                    <p class="font-bold mb-4">Q2. Complete the table to show which organ contains the receptors for each change:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold">Sound of traffic:</span>
+                            <input type="text" class="check-input mt-1" data-answer="ear|ears" placeholder="Organ name...">
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold">Flashing blue lights:</span>
+                            <input type="text" class="check-input mt-1" data-answer="eye|eyes|retina" placeholder="Organ name...">
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold">Cooler air temperature:</span>
+                            <input type="text" class="check-input mt-1" data-answer="skin" placeholder="Organ name...">
+                        </div>
+                    </div>
+                    <button onclick="checkMultipleText(this)" class="mt-4 bg-slate-700 text-white px-6 py-2 rounded hover:bg-slate-800">Check Organs</button>
+                    <p class="feedback-msg"></p>
+                </div>
+
+                <div class="question-block">
+                    <p class="font-bold mb-4">Q3. Why are reflex actions useful? (Select 2)</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" class="w-4 h-4 multi-check" data-correct="true">
+                            <span>Protects the body from harm/danger</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" class="w-4 h-4 multi-check" data-correct="true">
+                            <span>They are automatic and faster than conscious thought</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" class="w-4 h-4 multi-check" data-correct="false">
+                            <span>They help us learn new skills</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" class="w-4 h-4 multi-check" data-correct="false">
+                            <span>They only happen when we are asleep</span>
+                        </div>
+                    </div>
+                    <button onclick="checkMultiCheck(this)" class="mt-4 bg-slate-700 text-white px-6 py-2 rounded hover:bg-slate-800">Check Selections</button>
+                    <p class="feedback-msg"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Investigation: Ruler Drop Practical -->
+        <section id="ruler-practical" class="card p-8 bg-amber-50 border-2 border-amber-200">
+            <h2 class="text-3xl font-bold mb-4 text-amber-800">Required Practical: Ruler Drop</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-10 pb-8 border-b border-amber-200">
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-amber-900 underline">Practical Method</h3>
+                    <ol class="list-decimal list-outside ml-5 space-y-2 text-sm text-amber-800 font-medium">
+                        <li>Work with a partner.</li>
+                        <li><strong>Person A</strong> holds out their hand with a gap between their thumb and first finger.</li>
+                        <li><strong>Person B</strong> holds the ruler with the zero at the top of Person A's thumb.</li>
+                        <li><strong>Person B</strong> drops the ruler without telling Person A, and they must catch it.</li>
+                        <li>The number level with the top of Person A's thumb is recorded in a suitable table. Repeat this ten times.</li>
+                        <li>Swap places and record another ten attempts.</li>
+                        <li>Use the conversion formula below to turn measurements into reaction time.</li>
+                    </ol>
+                </div>
+                <div class="space-y-4 bg-white/50 p-4 rounded-lg">
+                    <h3 class="text-xl font-bold text-amber-900 underline">Variables</h3>
+                    <div class="space-y-2 text-sm">
+                        <p><strong>Independent Variable:</strong> The person whose reaction time is being tested (or the type of stimulus).</p>
+                        <p><strong>Dependent Variable:</strong> The reaction time (measured by the distance the ruler falls in mm).</p>
+                        <p><strong>Control Variables:</strong> 
+                            <ul class="list-disc ml-5 text-xs">
+                                <li>Starting height of the ruler (zero at thumb).</li>
+                                <li>The person dropping the ruler.</li>
+                                <li>The hand used to catch (e.g. always dominant hand).</li>
+                                <li>Same size of person.</li>
+                                <li>Same time of day.</li>
+                                <li>Same amount of stimulant.</li>
+                                <li>Same gender.</li>
+                                <li>Same age.</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-amber-700 mb-6 font-semibold">Try the simulation below to collect your data!</p>
+            
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                <div class="flex flex-col items-center space-y-4">
+                    <div id="ruler-container">
+                        <div id="ruler"></div>
+                    </div>
+                    <div class="flex gap-4">
+                        <button id="ruler-start" onclick="prepareRuler()" class="bg-amber-600 text-white px-6 py-3 rounded-xl font-bold shadow-md hover:bg-amber-700 transition">PREPARE</button>
+                        <button id="ruler-catch" onclick="catchRuler()" disabled class="bg-slate-400 text-white px-6 py-3 rounded-xl font-bold shadow-md cursor-not-allowed">CATCH!</button>
+                    </div>
+                    <p id="ruler-status" class="font-medium text-amber-900 text-center">Click PREPARE to start.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="overflow-x-auto">
+                        <table class="w-full bg-white rounded-lg overflow-hidden border">
+                            <thead class="bg-amber-100 text-amber-800">
+                                <tr>
+                                    <th class="p-2 text-left text-xs uppercase">Test #</th>
+                                    <th class="p-2 text-left text-xs uppercase">Distance (mm)</th>
+                                    <th class="p-2 text-left text-xs uppercase">Time (s)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ruler-results-body" class="text-sm"></tbody>
+                        </table>
+                    </div>
+                    <div id="ruler-summary" class="p-4 bg-white rounded-lg border border-amber-200 space-y-2 hidden">
+                        <p class="font-bold text-amber-800">Summary Statistics:</p>
+                        <p>Mean Distance: <span id="mean-dist" class="font-mono font-bold">0</span> mm</p>
+                        <p>Mean Reaction Time: <span id="mean-time" class="font-mono font-bold text-blue-600">0</span> s</p>
+                        <p class="text-xs text-slate-500 italic text-center mt-2">Formula verified: t = √(2S/g) where g = 9.81 m/s²</p>
+                    </div>
+                    <button onclick="resetRulerPractical()" class="text-xs underline text-amber-600 hover:text-amber-800">Clear All Results</button>
+                </div>
+            </div>
+
+            <div class="bg-amber-100/50 p-8 rounded-xl border border-amber-300">
+                <h3 class="text-2xl font-bold mb-6 text-amber-900">Progress Check: Practical Knowledge</h3>
+                <div class="space-y-6">
+                    <div class="question-block">
+                        <label class="block font-semibold mb-2">1. What is the independent variable in this experiment?</label>
+                        <input type="text" class="check-input bg-white" data-answer="person tested|individual|person whose|person being tested" placeholder="Your answer...">
+                        <button onclick="checkText(this)" class="mt-2 bg-amber-700 text-white px-4 py-1 rounded hover:bg-amber-800 text-sm">Check</button>
+                        <p class="feedback-msg"></p>
+                    </div>
+
+                    <div class="question-block">
+                        <label class="block font-semibold mb-2">2. What is the dependent variable?</label>
+                        <input type="text" class="check-input bg-white" data-answer="reaction time|distance|time taken|time the ruler falls" placeholder="Your answer...">
+                        <button onclick="checkText(this)" class="mt-2 bg-amber-700 text-white px-4 py-1 rounded hover:bg-amber-800 text-sm">Check</button>
+                        <p class="feedback-msg"></p>
+                    </div>
+
+                    <div class="question-block">
+                        <label class="block font-semibold mb-2">3. State two control variables for this investigation.</label>
+                        <input type="text" class="check-input bg-white" data-answer="starting height|person dropping|same hand|stimulant|age|gender|size|time of day" placeholder="List two variables...">
+                        <button onclick="checkText(this)" class="mt-2 bg-amber-700 text-white px-4 py-1 rounded hover:bg-amber-800 text-sm">Check</button>
+                        <p class="feedback-msg"></p>
+                    </div>
+
+                    <div class="question-block">
+                        <label class="block font-semibold mb-2">4. Why should the person catching the ruler not be prompted before dropping the ruler?</label>
+                        <input type="text" class="check-input bg-white" data-answer="anticipate|fair test|true response|predict|unbiased|unconscious" placeholder="Your answer...">
+                        <button onclick="checkText(this)" class="mt-2 bg-amber-700 text-white px-4 py-1 rounded hover:bg-amber-800 text-sm">Check</button>
+                        <p class="feedback-msg"></p>
+                    </div>
+
+                    <div class="question-block">
+                        <label class="block font-semibold mb-2">5. Calculate the reaction time if the ruler is caught at 150mm (t = √[(2 x S)/g]). Use g = 9.81 m/s².</label>
+                        <p class="text-xs text-amber-700 mb-2">Hint: Convert 150mm to meters first (0.15m).</p>
+                        <input type="text" class="check-input bg-white" data-answer="0.17|0.174|0.175|0.18" placeholder="Enter time in seconds...">
+                        <button onclick="checkText(this)" class="mt-2 bg-amber-700 text-white px-4 py-1 rounded hover:bg-amber-800 text-sm">Check Calculation</button>
+                        <p class="feedback-msg"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="investigation" class="card p-8 bg-slate-800 text-white">
+            <div class="p-6 bg-slate-700 rounded-xl">
+                <h3 class="text-xl font-bold mb-4 text-center">Investigation: Screen Flash Reaction Time</h3>
+                <p class="text-sm mb-4 text-center">Click the button as fast as you can when it turns <span class="text-green-400 font-bold">GREEN</span>!</p>
+                <div class="flex flex-col items-center">
+                    <button id="reaction-btn" onclick="reactionClick()" class="w-full md:w-64 h-32 bg-red-500 rounded-xl font-bold text-2xl shadow-lg transition-colors">WAIT...</button>
+                    <p id="reaction-result" class="mt-4 text-xl font-mono"></p>
+                    <button onclick="startReactionGame()" class="mt-4 text-sm underline opacity-70 hover:opacity-100">Reset Game</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-100 border-t border-slate-200 py-8 px-4 text-center">
+        <p class="text-slate-500 text-sm">Interactive Nervous System Lesson • Created for Science Education</p>
+    </footer>
+
+    <script>
+        function checkText(btn) {
+            const block = btn.closest('.question-block');
+            const input = block.querySelector('input');
+            const feedback = block.querySelector('.feedback-msg');
+            const answers = input.dataset.answer.split('|');
+            const val = input.value.trim().toLowerCase();
+            
+            if (answers.some(a => val.includes(a))) {
+                feedback.innerText = "Correct! Well done.";
+                feedback.className = "feedback-msg text-green-600";
+                input.className = "check-input border-green-500 bg-white";
+            } else {
+                feedback.innerText = "Try again. Hint: Check your key terms or calculation.";
+                feedback.className = "feedback-msg text-red-600";
+                input.className = "check-input border-red-500 bg-white";
+            }
+        }
+
+        function checkPathway(btn) {
+            const block = btn.closest('.question-block');
+            const textarea = block.querySelector('textarea');
+            const feedback = block.querySelector('.feedback-msg');
+            const keywords = textarea.dataset.keywords.split('|');
+            const val = textarea.value.trim().toLowerCase();
+            
+            let score = 0;
+            keywords.forEach(kw => { if (val.includes(kw)) score++; });
+
+            if (score >= 4) {
+                feedback.innerText = "Excellent! You correctly identified the path.";
+                feedback.className = "feedback-msg text-green-600";
+            } else if (score >= 2) {
+                feedback.innerText = "Partial credit. Mention sensory neurone, brain/CNS, and motor neurone.";
+                feedback.className = "feedback-msg text-orange-600";
+            } else {
+                feedback.innerText = "Try to explain how the impulse travels.";
+                feedback.className = "feedback-msg text-red-600";
+            }
+        }
+
+        function checkMultipleText(btn) {
+            const block = btn.closest('.question-block');
+            const inputs = block.querySelectorAll('input');
+            const feedback = block.querySelector('.feedback-msg');
+            let correctCount = 0;
+            inputs.forEach(input => {
+                const answers = input.dataset.answer.split('|');
+                if (answers.some(a => input.value.trim().toLowerCase().includes(a))) {
+                    correctCount++;
+                    input.className = "check-input border-green-500";
+                } else {
+                    input.className = "check-input border-red-500";
+                }
+            });
+            if (correctCount === inputs.length) {
+                feedback.innerText = "Perfect!";
+                feedback.className = "feedback-msg text-green-600";
+            } else {
+                feedback.innerText = `You got ${correctCount} correct.`;
+                feedback.className = "feedback-msg text-red-600";
+            }
+        }
+
+        function markOption(btn, isCorrect) {
+            const block = btn.closest('.question-block');
+            const feedback = block.querySelector('.feedback-msg');
+            const buttons = block.querySelectorAll('button');
+            buttons.forEach(b => b.classList.remove('bg-green-100', 'bg-red-100', 'border-green-500', 'border-red-500'));
+            if (isCorrect) {
+                btn.classList.add('bg-green-100', 'border-green-500');
+                feedback.innerText = "Correct!";
+                feedback.className = "feedback-msg text-green-600";
+            } else {
+                btn.classList.add('bg-red-100', 'border-red-500');
+                feedback.innerText = "Incorrect.";
+                feedback.className = "feedback-msg text-red-600";
+            }
+        }
+
+        function checkMultiCheck(btn) {
+            const block = btn.closest('.question-block');
+            const checks = block.querySelectorAll('.multi-check');
+            const feedback = block.querySelector('.feedback-msg');
+            let mistakes = 0; let found = 0;
+            checks.forEach(c => {
+                if (c.checked && c.dataset.correct === "true") found++;
+                if (c.checked && c.dataset.correct === "false") mistakes++;
+                if (!c.checked && c.dataset.correct === "true") mistakes++;
+            });
+            if (mistakes === 0 && found === 2) {
+                feedback.innerText = "Correct!";
+                feedback.className = "feedback-msg text-green-600";
+            } else {
+                feedback.innerText = "Not quite.";
+                feedback.className = "feedback-msg text-red-600";
+            }
+        }
+
+        const draggables = document.querySelectorAll('.draggable');
+        const containers = document.querySelectorAll('.drop-zone');
+        draggables.forEach(draggable => {
+            draggable.addEventListener('dragstart', () => { draggable.classList.add('dragging'); });
+            draggable.addEventListener('dragend', () => { draggable.classList.remove('dragging'); });
+        });
+        containers.forEach(container => {
+            container.addEventListener('dragover', e => { e.preventDefault(); });
+            container.addEventListener('drop', e => {
+                const draggable = document.querySelector('.dragging');
+                if (container.children.length === 1 && container.children[0].tagName === 'TEXT') container.innerHTML = '';
+                if (container.children.length === 0) container.appendChild(draggable);
+            });
+        });
+
+        function checkOrder() {
+            const zones = document.querySelectorAll('.drop-zone');
+            const feedback = document.getElementById('order-feedback');
+            let correct = true; const correctOrder = ["step-1", "step-2", "step-3", "step-4", "step-5"];
+            zones.forEach((zone, index) => {
+                const item = zone.firstElementChild;
+                if (!item || item.id !== correctOrder[index]) correct = false;
+            });
+            if (correct) {
+                feedback.innerText = "Correct!";
+                feedback.className = "mt-2 font-medium text-green-600";
+            } else {
+                feedback.innerText = "Incorrect.";
+                feedback.className = "mt-2 font-medium text-red-600";
+            }
+        }
+
+        const ruler = document.getElementById('ruler');
+        const rulerStartBtn = document.getElementById('ruler-start');
+        const rulerCatchBtn = document.getElementById('ruler-catch');
+        const rulerStatus = document.getElementById('ruler-status');
+        const rulerResultsBody = document.getElementById('ruler-results-body');
+        const rulerSummary = document.getElementById('ruler-summary');
+        
+        let rulerDropTimeout; let rulerFallStartTime; let rulerData = [];
+        const gravity = 9.81; const pixelsPerMm = 1.5;
+
+        // Create markings for a 500mm ruler
+        for(let i=0; i<=500; i+=10) {
+            const mark = document.createElement('div');
+            mark.className = 'ruler-mark';
+            mark.style.top = `${i * pixelsPerMm}px`;
+            if (i % 50 === 0) {
+                const label = document.createElement('span');
+                label.className = 'ruler-label';
+                label.innerText = i;
+                mark.appendChild(label);
+                mark.style.width = '100%';
+            } else { mark.style.width = '40%'; }
+            ruler.appendChild(mark);
+        }
+
+        function prepareRuler() {
+            ruler.style.transition = 'none';
+            ruler.style.top = '-750px';
+            rulerStatus.innerText = "Waiting for drop...";
+            rulerStartBtn.disabled = true; rulerStartBtn.classList.replace('bg-amber-600', 'bg-slate-400');
+            const randomDelay = Math.random() * 3000 + 1000;
+            rulerDropTimeout = setTimeout(dropRuler, randomDelay);
+        }
+
+        function dropRuler() {
+            rulerFallStartTime = Date.now();
+            rulerCatchBtn.disabled = false; rulerCatchBtn.classList.replace('bg-slate-400', 'bg-green-600'); rulerCatchBtn.classList.add('cursor-pointer');
+            // Visual transition matching physics more closely (~0.35s for 500mm)
+            ruler.style.transition = 'top 0.4s cubic-bezier(.5, 0, 1, .5)';
+            ruler.style.top = '100px'; 
+            rulerStatus.innerText = "DROPPING! CLICK CATCH!";
+        }
+
+        function catchRuler() {
+            const catchTime = Date.now();
+            const elapsed = (catchTime - rulerFallStartTime) / 1000;
+            rulerCatchBtn.disabled = true; rulerCatchBtn.classList.replace('bg-green-600', 'bg-slate-400');
+            const computedTop = window.getComputedStyle(ruler).getPropertyValue('top');
+            ruler.style.transition = 'none'; ruler.style.top = computedTop;
+
+            // Physics calculation: S = 0.5 * g * t^2
+            const distMeters = 0.5 * gravity * Math.pow(elapsed, 2);
+            const distMm = Math.round(distMeters * 1000);
+            
+            // Check if it was caught within the 500mm ruler range
+            if (distMm > 500) {
+                rulerStatus.innerText = "Missed! (Ruler fell past fingers)";
+            } else {
+                const calculatedTime = Math.sqrt((2 * distMeters) / gravity).toFixed(3);
+                addRulerResult(distMm, calculatedTime);
+                rulerStatus.innerText = `Caught at ${distMm} mm!`;
+            }
+            
+            rulerStartBtn.disabled = false; rulerStartBtn.classList.replace('bg-slate-400', 'bg-amber-600');
+        }
+
+        function addRulerResult(dist, time) {
+            rulerData.push({ dist: parseFloat(dist), time: parseFloat(time) });
+            const row = document.createElement('tr');
+            row.className = 'border-b hover:bg-amber-50';
+            row.innerHTML = `<td class="p-2 font-mono">${rulerData.length}</td><td class="p-2 font-mono">${dist}</td><td class="p-2 font-mono">${time}</td>`;
+            rulerResultsBody.appendChild(row);
+            updateRulerSummary();
+        }
+
+        function updateRulerSummary() {
+            if (rulerData.length === 0) return;
+            rulerSummary.classList.remove('hidden');
+            const totalDist = rulerData.reduce((sum, d) => sum + d.dist, 0);
+            const meanDist = Math.round(totalDist / rulerData.length);
+            const totalTime = rulerData.reduce((sum, d) => sum + d.time, 0);
+            const meanTime = (totalTime / rulerData.length).toFixed(3);
+            document.getElementById('mean-dist').innerText = meanDist;
+            document.getElementById('mean-time').innerText = meanTime;
+        }
+
+        function resetRulerPractical() {
+            rulerData = []; rulerResultsBody.innerHTML = ''; rulerSummary.classList.add('hidden');
+            rulerStatus.innerText = "Click PREPARE to start.";
+            ruler.style.transition = 'none'; ruler.style.top = '-750px';
+        }
+
+        let reactionStartTime; let reactionTimer;
+        const reactionBtn = document.getElementById('reaction-btn');
+        const reactionResult = document.getElementById('reaction-result');
+        let gameActive = false;
+
+        function startReactionGame() {
+            gameActive = false; reactionBtn.innerText = "WAIT...";
+            reactionBtn.className = "w-full md:w-64 h-32 bg-red-500 rounded-xl font-bold text-2xl shadow-lg transition-colors";
+            reactionResult.innerText = "";
+            const waitTime = Math.floor(Math.random() * 4000) + 2000;
+            reactionTimer = setTimeout(() => {
+                reactionBtn.innerText = "CLICK NOW!";
+                reactionBtn.classList.remove('bg-red-500'); reactionBtn.classList.add('bg-green-500');
+                reactionStartTime = new Date().getTime(); gameActive = true;
+            }, waitTime);
+        }
+
+        function reactionClick() {
+            if (!gameActive) {
+                clearTimeout(reactionTimer);
+                reactionResult.innerText = "Too early!"; reactionBtn.innerText = "OOPS!";
+                return;
+            }
+            const endTime = new Date().getTime();
+            const score = (endTime - reactionStartTime) / 1000;
+            reactionResult.innerText = `Your reaction time: ${score} seconds`;
+            gameActive = false; reactionBtn.innerText = "DONE!";
+            reactionBtn.classList.remove('bg-green-500'); reactionBtn.classList.add('bg-blue-500');
+        }
+
+        document.body.insertAdjacentHTML('beforeend', `<svg style="position: absolute; width: 0; height: 0;"><defs><marker id="arrowhead-red" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#ef4444" /></marker></defs></svg>`);
+        window.onload = () => { startReactionGame(); };
+    </script>
+</body>
+</html>
